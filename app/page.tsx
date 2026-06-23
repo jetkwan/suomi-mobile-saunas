@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { useEffect, useState } from "react";
 
 const EMAIL = "contact@suomimobilesaunas.com";
 const PHONE_DISPLAY = "647-686-8101";
 const PHONE_E164 = "+16476868101";
 const WHATSAPP_URL = "https://wa.me/16476868101";
-const BOOKING_MODE: "google" | "calendar" | "booqable" = "booqable";
-// TODO: Add the Google Appointment Schedule URL when the calendar is ready.
-const GOOGLE_APPOINTMENT_SCHEDULE_URL = "";
-const BOOQABLE_SCRIPT_URL =
-  "https://e0d88120-3db7-4f3d-82ef-793f39e5d115.assets.booqable.com/v2/booqable.js";
 const CHANGEROOM_IMAGE_URL =
   "https://content.booqablecdn.com/uploads/f415eaa580b49c3527b5f807d9af1c8b/photo/photo/d8c43980-bc86-41f0-909f-516a9082fb84/1758226862-487404342208094-0030-6684/PXL_20250826_151310818.jpeg";
 const SAUNA_INTERIOR_IMAGE_URL =
@@ -43,13 +37,6 @@ const experienceSlides = [
   },
 ];
 
-const bookingProductDetails = [
-  "Authentic wood-burning heat",
-  "Private changeroom",
-  "Fits 8+ adults",
-  "Delivery from GTA",
-];
-
 // TODO: Add GSAP ScrollTrigger motion once gsap is approved for installation.
 // TODO: Replace lightweight CSS/text icons with lucide-react once lucide-react is approved for installation.
 
@@ -57,7 +44,7 @@ const navItems = [
   { label: "Rentals", href: "#rentals" },
   { label: "Pricing", href: "#pricing" },
   { label: "Partnerships", href: "#partnerships" },
-  { label: "Booking", href: "#booking" },
+  { label: "Quote", href: "#booking" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -106,10 +93,10 @@ const partnerAudiences = [
 ];
 
 const processSteps = [
-  ["Book Your Rental", "Choose your rental dates through our booking platform and complete your booking online."],
-  ["We Plan the Details", "We confirm your date, access, firewood needs, and setup plan."],
-  ["Prepare for the Rental", "Before the rental, you will receive clear arrival, setup, and use details."],
-  ["We Deliver the Sauna", "The wood-burning trailer sauna is brought to your location, positioned, and prepared for use."],
+  ["Request Your Quote", "Share your dates, location, and rental plans through the quote form."],
+  ["We Review the Details", "We review timing, access, delivery distance, and the best setup for your rental."],
+  ["We Confirm Pricing", "We follow up with custom pricing, logistics, and the clearest next steps."],
+  ["Sauna Day", "Once everything is confirmed, our trailer sauna is delivered and prepared for use."],
 ];
 
 const faqItems = [
@@ -146,13 +133,6 @@ const bookingFaqItems = [
     "Yes. Partner rentals are available for suitable properties and businesses. These are custom quoted based on the use case, location, duration, and operational needs.",
   ],
 ];
-
-const durationPrices: Record<string, number | null> = {
-  "Weekend - 2 days - $499": 499,
-  "Weekly - 7 days - $699": 699,
-  "Monthly - 30 days - $2,499": 2499,
-  "Custom / Partner Rental": null,
-};
 
 export default function Home() {
   useRevealMotion();
@@ -233,7 +213,7 @@ function Navbar() {
             Partner With Us
           </a>
           <a className="nav-primary" href="#booking">
-            Book Now
+            Request a Quote
           </a>
         </div>
 
@@ -281,7 +261,7 @@ function Hero() {
           <h1 className="hero-title-desktop">An Authentic Finnish Sauna Experience</h1>
           <div className="hero-actions" aria-label="Primary actions">
             <a className="button button-primary" href="#booking">
-              Book Now
+              Request a Quote
             </a>
             <a className="button button-ghost" href="#pricing">
               View Pricing
@@ -402,7 +382,7 @@ function RentalPricing() {
       </div>
       <div className="pricing-cta reveal">
         <a className="button button-primary" href="#booking">
-          Book Now
+          Request Your Quote
         </a>
       </div>
     </section>
@@ -413,75 +393,70 @@ function BookingSection() {
   return (
     <section className="section booking-section" id="booking" aria-labelledby="booking-heading">
       <div className="section-header reveal">
-        <p className="eyebrow">Booking</p>
-        <h2 id="booking-heading">
-          {BOOKING_MODE === "booqable"
-            ? "Book your sauna rental."
-            : "Tell us when and where you would like the sauna."}
-        </h2>
+        <p className="eyebrow">Request a quote</p>
+        <h2 id="booking-heading">Tell us about your rental.</h2>
         <p>
-          {BOOKING_MODE === "booqable"
-            ? "Choose your rental dates directly through our booking platform. Questions about delivery, firewood, or setup? Text us anytime."
-            : "Share your preferred date, rental length, and location. We will reply with availability, setup details, and next steps."}
+          Share your preferred dates, location, and rental plans. We will follow up with custom
+          pricing, delivery details, and the clearest next steps.
         </p>
       </div>
-      {BOOKING_MODE === "google" ? (
-        <GoogleAppointmentSchedule />
-      ) : BOOKING_MODE === "calendar" ? (
-        <CustomBookingCalendar />
-      ) : (
-        <BooqableBookingEmbed />
-      )}
+      <QuoteRequestForm />
     </section>
   );
 }
 
-function GoogleAppointmentSchedule() {
-  const hasGoogleCalendarLink = GOOGLE_APPOINTMENT_SCHEDULE_URL.trim().length > 0;
-
+function QuoteRequestForm() {
+  const [openQuoteFaqIndex, setOpenQuoteFaqIndex] = useState(0);
   return (
-    <div className="google-booking-card reveal">
-      <div className="google-calendar-panel">
-        <div className="calendar-head">
-          <div>
-            <p className="eyebrow">Availability calendar</p>
-            <h3>Request a sauna rental date</h3>
-          </div>
-          <span className="calendar-note">
-            {hasGoogleCalendarLink ? "Google Calendar" : "Email request"}
-          </span>
-        </div>
-
-        {hasGoogleCalendarLink ? (
-          <iframe
-            className="google-calendar-frame"
-            title="Suomi Mobile Saunas availability calendar"
-            src={GOOGLE_APPOINTMENT_SCHEDULE_URL}
-            loading="lazy"
+    <div className="booking-grid reveal">
+      <form className="booking-widget contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
+        <label>
+          <span>Name</span>
+          <input name="name" placeholder="Your name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          <span>Phone</span>
+          <input name="phone" type="tel" placeholder="647-555-1234" />
+        </label>
+        <label>
+          <span>Preferred dates</span>
+          <input name="dates" placeholder="Example: July 12-14 or one weekend in August" />
+        </label>
+        <label>
+          <span>Rental type</span>
+          <input name="rental_type" placeholder="Private, cottage, corporate, partner, retreat" />
+        </label>
+        <label>
+          <span>Location / postal code</span>
+          <input name="location" placeholder="Example: Muskoka, M5V, Oakville" />
+        </label>
+        <label className="form-wide">
+          <span>Rental or partner note</span>
+          <textarea
+            name="message"
+            placeholder="Share your duration, guest count, property type, delivery access, and anything you would like help planning."
+            required
           />
-        ) : (
-          <div className="google-calendar-placeholder">
-            <p className="eyebrow">Calendar connection</p>
-            <h3>Online availability calendar coming soon.</h3>
-            <p>
-              For now, send your preferred date, rental length, and location by email, text, or
-              WhatsApp. We will reply with availability, setup details, and next steps.
-            </p>
-          </div>
-        )}
-      </div>
+        </label>
+        <button className="button button-primary" type="submit">
+          Send Quote Request
+        </button>
+      </form>
 
-      <aside className="google-booking-details" aria-label="Availability request details">
-        <p className="eyebrow">How requests work</p>
-        <h3>
-          {hasGoogleCalendarLink
-            ? "Choose a time to request availability."
-            : "Contact us to book for now."}
-        </h3>
+      <aside className="booqable-helper-panel" aria-label="Quote helper details">
+        <p className="eyebrow">Need help with your quote?</p>
+        <h3>Questions about delivery or setup?</h3>
         <p>
-          {hasGoogleCalendarLink
-            ? "The calendar will collect your preferred date, rental length, location, and notes. We will reply with availability, setup details, and next steps."
-            : "Send your preferred date, rental length, location, and notes. We will reply with availability, setup details, and next steps."}
+          We can help with delivery distance, firewood, access, and setup questions before you
+          commit to a rental.
+        </p>
+        <p>
+          We will also help confirm trailer access, placement, and whether your location is a good
+          fit for the sauna.
         </p>
         <div className="summary-pricing">
           <span>Weekend $499</span>
@@ -489,211 +464,7 @@ function GoogleAppointmentSchedule() {
           <span>Monthly $2,499</span>
           <span>Delivery $2/km</span>
         </div>
-        {hasGoogleCalendarLink ? (
-          <a
-            className="button button-primary"
-            href={GOOGLE_APPOINTMENT_SCHEDULE_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open Calendar
-          </a>
-        ) : (
-          <a className="button button-primary" href="#contact">
-            Contact Us
-          </a>
-        )}
-        <div className="contact-row">
-          <a href={`tel:${PHONE_E164}`}>Call</a>
-          <a href={`sms:${PHONE_E164}`}>Text</a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            WhatsApp
-          </a>
-          <a href={`mailto:${EMAIL}`}>Email</a>
-        </div>
-      </aside>
-    </div>
-  );
-}
-
-function CustomBookingCalendar() {
-  const [selectedDay, setSelectedDay] = useState(14);
-  const [rentalType, setRentalType] = useState("Private Rental");
-  const [duration, setDuration] = useState("Weekend - 2 days - $499");
-  const [location, setLocation] = useState("");
-  const [questions, setQuestions] = useState("");
-
-  const unavailable = new Set([6, 12, 19, 20, 27]);
-  const basePrice = durationPrices[duration];
-  const selectedDate = `June ${selectedDay}, 2026`;
-
-  return (
-    <div className="booking-grid reveal">
-      <div className="booking-widget">
-        <div className="calendar-head">
-          <div>
-            <p className="eyebrow">Preferred date</p>
-            <h3>June 2026</h3>
-          </div>
-          <span className="calendar-note">Choose your preferred date</span>
-        </div>
-
-        <div className="calendar" aria-label="Preferred rental date calendar">
-          {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-            <span className="weekday" key={`${day}-${index}`}>
-              {day}
-            </span>
-          ))}
-          <span className="calendar-empty" />
-          {Array.from({ length: 30 }, (_, index) => {
-            const day = index + 1;
-            const isUnavailable = unavailable.has(day);
-            const isSelected = day === selectedDay;
-
-            return (
-              <button
-                className={`date-button ${isSelected ? "is-selected" : ""} ${
-                  isUnavailable ? "is-unavailable" : ""
-                }`}
-                key={day}
-                type="button"
-                aria-pressed={isSelected}
-                disabled={isUnavailable}
-                onClick={() => setSelectedDay(day)}
-              >
-                <span>{day}</span>
-                <small>{isUnavailable ? "Limited" : "Request"}</small>
-              </button>
-            );
-          })}
-        </div>
-
-        <form className="inquiry-form" aria-label="Sauna rental inquiry details">
-          <label>
-            <span>Rental type</span>
-            <select value={rentalType} onChange={(event) => setRentalType(event.target.value)}>
-              <option>Private Rental</option>
-              <option>Corporate / Organization Rental</option>
-              <option>Cottage Rental</option>
-              <option>Retreat / Event Rental</option>
-              <option>Partner Rental</option>
-            </select>
-          </label>
-
-          <label>
-            <span>Rental duration</span>
-            <select value={duration} onChange={(event) => setDuration(event.target.value)}>
-              {Object.keys(durationPrices).map((item) => (
-                <option key={item}>{item}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            <span>Location / postal code</span>
-            <input
-              value={location}
-              onChange={(event) => setLocation(event.target.value)}
-              placeholder="Example: Muskoka, M5V, Oakville"
-            />
-          </label>
-
-          <label className="form-wide">
-            <span>Notes or questions</span>
-            <textarea
-              value={questions}
-              onChange={(event) => setQuestions(event.target.value)}
-              placeholder="Tell us about timing, guests, cottage roads, corporate needs, or anything you would like help planning."
-            />
-          </label>
-        </form>
-      </div>
-
-      <aside className="summary-panel" aria-label="Your request summary">
-        <p className="eyebrow">Your request</p>
-        <h3>{selectedDate}</h3>
-        <dl>
-          <div>
-            <dt>Rental type</dt>
-            <dd>{rentalType}</dd>
-          </div>
-          <div>
-            <dt>Duration</dt>
-            <dd>{duration}</dd>
-          </div>
-          <div>
-            <dt>Base rental price</dt>
-            <dd>{basePrice === null ? "Custom quote" : `$${basePrice.toLocaleString()}`}</dd>
-          </div>
-          <div>
-            <dt>Firewood</dt>
-            <dd>$20/day, unused refundable</dd>
-          </div>
-          <div>
-            <dt>Delivery</dt>
-            <dd>$2/km to destination, deducted from the security deposit after the rental</dd>
-          </div>
-        </dl>
-        <div className="next-step">
-          <strong>What happens next</strong>
-          <p>
-            We will confirm your date, setup details, and next steps before you reserve.
-          </p>
-        </div>
-        <div className="summary-pricing">
-          <span>Weekend $499</span>
-          <span>Weekly $699</span>
-          <span>Monthly $2,499</span>
-        </div>
-        <a className="button button-primary" href="#contact">
-          Contact Us
-        </a>
-        <div className="contact-row">
-          <a href={`tel:${PHONE_E164}`}>Call</a>
-          <a href={`sms:${PHONE_E164}`}>Text</a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            WhatsApp
-          </a>
-          <a href={`mailto:${EMAIL}`}>Email</a>
-        </div>
-      </aside>
-    </div>
-  );
-}
-
-function BooqableBookingEmbed() {
-  const [openBookingFaqIndex, setOpenBookingFaqIndex] = useState(0);
-
-  return (
-    <div className="booqable-booking-card reveal">
-      <Script src={BOOQABLE_SCRIPT_URL} strategy="afterInteractive" />
-      <div className="booqable-card">
-        <div>
-          <p className="eyebrow">The Suomi Wood Burning Sauna</p>
-          <div className="booking-product-details" aria-label="Important sauna details">
-            {bookingProductDetails.map((detail) => (
-              <span key={detail}>{detail}</span>
-            ))}
-          </div>
-        </div>
-        <div className="booqable-embed" aria-label="Booqable booking embed">
-          {/* TODO: Paste the product/date-picker embed div from Booqable here. */}
-          <div className="booqable-product-list" />
-        </div>
-      </div>
-
-      <aside className="booqable-helper-panel" aria-label="Booking helper details">
-        <p className="eyebrow">Need help before booking?</p>
-        <h3>Questions about delivery or setup?</h3>
-        <p>
-          We can help with delivery distance, firewood, access, and setup questions before you
-          reserve.
-        </p>
-        <p>
-          We will also help confirm trailer access, placement, and whether your location is a good
-          fit.
-        </p>
-        <div className="booking-details-list" aria-label="Booking support details">
+        <div className="booking-details-list" aria-label="Quote support details">
           <p>Delivery: $2/km, deducted after rental</p>
           <p>Firewood: $20/day, unused refundable</p>
           <p>Fits: 8+ adults</p>
@@ -701,15 +472,18 @@ function BooqableBookingEmbed() {
           <p>Email: {EMAIL}</p>
         </div>
         <div className="contact-row booking-contact-row">
-          <a href={`sms:${PHONE_E164}`}>Text us</a>
-          <a href="#contact">Email us</a>
+          <a href={`sms:${PHONE_E164}`}>Text</a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
+          <a href={`mailto:${EMAIL}`}>Email</a>
         </div>
-        <div className="booking-quick-answers" aria-label="Quick booking answers">
+        <div className="booking-quick-answers" aria-label="Quick quote answers">
           <p className="booking-quick-answers-label">FAQ</p>
           <div className="booking-answer-list">
             {bookingFaqItems.map(([question, answer], index) => {
-              const isOpen = index === openBookingFaqIndex;
-              const panelId = `booking-faq-panel-${index}`;
+              const isOpen = index === openQuoteFaqIndex;
+              const panelId = `quote-faq-panel-${index}`;
 
               return (
                 <div className="booking-faq-item" key={question}>
@@ -718,7 +492,7 @@ function BooqableBookingEmbed() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setOpenBookingFaqIndex(isOpen ? -1 : index)}
+                    onClick={() => setOpenQuoteFaqIndex(isOpen ? -1 : index)}
                   >
                     <span>{question}</span>
                     <span aria-hidden="true">{isOpen ? "-" : "+"}</span>
@@ -798,7 +572,7 @@ function HowItWorks() {
     <section className="section process-section" aria-labelledby="process-heading">
       <div className="section-header reveal">
         <p className="eyebrow">What to expect</p>
-        <h2 id="process-heading">From booking to sauna day.</h2>
+        <h2 id="process-heading">From quote to sauna day.</h2>
       </div>
       <div className="process-list">
         {processSteps.map(([title, copy], index) => (
@@ -819,8 +593,8 @@ function FAQ() {
   return (
     <section className="section faq-section" id="faq" aria-labelledby="faq-heading">
       <div className="section-header reveal">
-        <p className="eyebrow">FAQ</p>
-        <h2 id="faq-heading">Questions before booking are welcome.</h2>
+        <p className="eyebrow">Some common questions</p>
+        <h2 id="faq-heading">FAQ</h2>
       </div>
       <div className="faq-list reveal">
         {faqItems.map(([question, answer], index) => {
@@ -856,43 +630,53 @@ function FinalCTA() {
   return (
     <section className="section final-cta" id="contact" aria-labelledby="final-heading">
       <div className="final-copy reveal">
-        <p className="eyebrow">Contact</p>
-        <h2 id="final-heading">Tell us about your rental.</h2>
+        <p className="eyebrow">Contact us</p>
+        <h2 id="final-heading">Ask us anything.</h2>
         <p>
-          Share your preferred dates, location, and rental type. We will follow up with the best
-          next steps for your booking.
+          Reach out with anything on your mind, from rental ideas and delivery questions to
+          partner opportunities and custom requests.
         </p>
-        <ul className="contact-intro-list" aria-label="Helpful details to include">
-          <li>Preferred dates</li>
-          <li>Location or postal code</li>
-          <li>Rental type</li>
-          <li>Delivery or setup notes</li>
-        </ul>
-        <p className="contact-intro-note">
-          Prefer to text? <a href={`sms:${PHONE_E164}`}>{PHONE_DISPLAY}</a>
-        </p>
+        <div className="direct-contact-card" aria-label="Direct contact details">
+          <div className="direct-contact-copy">
+            <p className="direct-contact-heading">Prefer to contact us directly?</p>
+            <p className="direct-contact-note">Text is usually the fastest way to reach us.</p>
+          </div>
+          <div className="booking-details-list">
+            <p>Text or call: {PHONE_DISPLAY}</p>
+            <p>Email: {EMAIL}</p>
+          </div>
+        </div>
       </div>
-      <form className="contact-form reveal" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
-        <label>
-          <span>Name</span>
-          <input name="name" placeholder="Your name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input name="email" type="email" placeholder="you@example.com" required />
-        </label>
-        <label>
-          <span>Rental or partner note</span>
-          <textarea
-            name="message"
-            placeholder="Share your date, location, rental type, and any questions."
-            required
-          />
-        </label>
-        <button className="button button-primary" type="submit">
-          Send Inquiry Note
-        </button>
-      </form>
+
+      <div className="reveal final-contact-form-column">
+        <form className="contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
+          <label>
+            <span>Name</span>
+            <input name="name" placeholder="Your name" required />
+          </label>
+          <div className="contact-form-row">
+            <label>
+              <span>Phone</span>
+              <input name="phone" type="tel" placeholder="647-555-1234" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="you@example.com" required />
+            </label>
+          </div>
+          <label>
+            <span>Message</span>
+            <textarea
+              name="message"
+              placeholder="Tell us what you are planning or ask us a question."
+              required
+            />
+          </label>
+          <button className="button button-primary" type="submit">
+            Send Your Inquiry
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
@@ -911,7 +695,7 @@ function Footer() {
         </div>
       </div>
       <nav className="footer-links" aria-label="Footer navigation">
-        {["Rentals", "Pricing", "Partnerships", "Booking", "FAQ", "Contact", "Privacy", "Terms"].map(
+        {["Rentals", "Pricing", "Partnerships", "Quote", "FAQ", "Contact", "Privacy", "Terms"].map(
           (item) => (
             item === "Privacy" || item === "Terms" ? (
               <Link href={item === "Privacy" ? "/privacy" : "/terms"} key={item}>
@@ -932,7 +716,7 @@ function Footer() {
 function MobileCTA() {
   return (
     <div className="mobile-cta" aria-label="Mobile quick actions">
-      <a href="#booking">Book Now</a>
+      <a href="#booking">Request a Quote</a>
       <a href={`sms:${PHONE_E164}`}>Text Us</a>
     </div>
   );
@@ -943,7 +727,7 @@ function footerAnchor(label: string) {
     Rentals: "rentals",
     Pricing: "pricing",
     Partnerships: "partnerships",
-    Booking: "booking",
+    Quote: "booking",
     FAQ: "faq",
     Contact: "contact",
   };

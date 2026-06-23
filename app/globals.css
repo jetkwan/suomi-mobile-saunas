@@ -483,6 +483,7 @@ h3 {
 .partner-intro h2,
 .culture-copy h2,
 .trust-inner h2,
+.final-contact-form-column h2,
 .final-copy h2 {
   font-family: var(--font-editorial);
   font-weight: 500;
@@ -832,6 +833,7 @@ h3 {
 .partner-intro h2,
 .culture-copy h2,
 .trust-inner h2,
+.final-contact-form-column h2,
 .final-copy h2 {
   margin-bottom: 18px;
   font-size: clamp(2.2rem, 4vw, 4.6rem);
@@ -1240,6 +1242,13 @@ h3 {
   padding: 24px;
 }
 
+.booking-widget {
+  border: 1px solid rgba(31, 51, 40, 0.12);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(247, 243, 234, 0.96));
+  box-shadow: 0 22px 52px rgba(21, 21, 21, 0.08);
+}
+
 .booqable-card {
   display: grid;
   gap: 20px;
@@ -1562,16 +1571,21 @@ h3 {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  border: 1px solid rgba(31, 51, 40, 0.14);
+  border: 1px solid rgba(31, 51, 40, 0.18);
   border-radius: 14px;
   padding: 13px 14px;
-  background: rgba(255, 253, 247, 0.86);
+  background: rgba(255, 253, 247, 0.98);
   color: var(--charcoal);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(21, 21, 21, 0.5);
 }
 
 .inquiry-form textarea,
 .contact-form textarea {
-  min-height: 120px;
+  min-height: 104px;
   resize: vertical;
 }
 
@@ -2125,12 +2139,18 @@ h3 {
   color: var(--steam);
 }
 
+.final-contact-form-column {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
 .contact-intro-list {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 30px 0 0;
   list-style: none;
 }
 
@@ -2156,21 +2176,101 @@ h3 {
   font-weight: 800;
 }
 
+.direct-contact-card {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+  border: 1px solid rgba(255, 253, 247, 0.16);
+  border-radius: 24px;
+  padding: 22px;
+  background: rgba(255, 253, 247, 0.08);
+}
+
+.direct-contact-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.direct-contact-heading,
+.direct-contact-note {
+  margin: 0;
+}
+
+.direct-contact-heading {
+  color: var(--steam);
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.direct-contact-note {
+  color: rgba(255, 253, 247, 0.7);
+  line-height: 1.6;
+}
+
+.direct-contact-card .booking-details-list {
+  margin: 0;
+  gap: 12px;
+}
+
+.direct-contact-card .booking-details-list p {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border: 1px solid rgba(255, 253, 247, 0.12);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 253, 247, 0.04);
+}
+
 .contact-form {
-  border-color: var(--line-dark);
-  background: rgba(255, 253, 247, 0.09);
-  box-shadow: none;
+  border-color: rgba(255, 253, 247, 0.22);
+  background: rgba(255, 253, 247, 0.13);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
   padding: 24px;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-form h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 4vw, 4.6rem);
+  line-height: 0.98;
+  color: var(--steam);
+}
+
+.booking-widget.contact-form {
+  border-color: rgba(31, 51, 40, 0.12);
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(247, 243, 234, 0.96));
+  box-shadow: 0 22px 52px rgba(21, 21, 21, 0.08);
 }
 
 .contact-form span {
   color: rgba(255, 253, 247, 0.82);
 }
 
+.booking-widget.contact-form span {
+  color: var(--evergreen);
+}
+
+.booking-widget.contact-form h3 {
+  color: var(--evergreen);
+}
+
 .contact-form input,
 .contact-form textarea {
   border-color: rgba(255, 253, 247, 0.18);
   background: rgba(255, 253, 247, 0.9);
+}
+
+.booking-widget.contact-form input,
+.booking-widget.contact-form textarea {
+  border-color: rgba(31, 51, 40, 0.18);
+  background: rgba(255, 253, 247, 0.98);
 }
 
 .footer {
