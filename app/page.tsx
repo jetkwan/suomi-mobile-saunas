@@ -5,7 +5,9 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
 const EMAIL = "contact@suomimobilesaunas.com";
-const FORMSUBMIT_ACTION = `https://formsubmit.co/${EMAIL}`;
+const WEB3FORMS_ACTION = "https://api.web3forms.com/submit";
+const WEB3FORMS_QUOTE_ACCESS_KEY = "0ff35c00-f055-4966-be25-e74a09117e62";
+const WEB3FORMS_CONTACT_ACCESS_KEY = "64a847b0-33ef-44dc-8338-0a58fd99242a";
 const PHONE_DISPLAY = "647-686-8101";
 const PHONE_E164 = "+16476868101";
 const WHATSAPP_URL = "https://wa.me/16476868101";
@@ -141,12 +143,12 @@ type FormStatus =
   | { type: "success"; message: string }
   | { type: "error"; message: string };
 
-async function submitToFormSubmit(form: HTMLFormElement, subject: string) {
+async function submitToWeb3Forms(form: HTMLFormElement, subject: string, accessKey: string) {
   const formData = new FormData(form);
-  formData.set("_subject", subject);
-  formData.set("_captcha", "true");
+  formData.set("access_key", accessKey);
+  formData.set("subject", subject);
 
-  const response = await fetch(FORMSUBMIT_ACTION, {
+  const response = await fetch(WEB3FORMS_ACTION, {
     method: "POST",
     body: formData,
     headers: {
@@ -156,7 +158,7 @@ async function submitToFormSubmit(form: HTMLFormElement, subject: string) {
 
   const result = await response.json().catch(() => null);
 
-  if (!response.ok) {
+  if (!response.ok || !result?.success) {
     throw new Error(result?.message || "Unable to send right now. Please try again.");
   }
 
@@ -436,7 +438,7 @@ function QuoteRequestForm() {
     setFormStatus({ type: "submitting", message: "Sending your quote request..." });
 
     try {
-      await submitToFormSubmit(form, "New Suomi quote request");
+      await submitToWeb3Forms(form, "New Suomi quote request", WEB3FORMS_QUOTE_ACCESS_KEY);
       form.reset();
       setFormStatus({
         type: "success",
@@ -452,7 +454,11 @@ function QuoteRequestForm() {
 
   return (
     <div className="booking-grid reveal">
-      <form className="booking-widget contact-form" action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleSubmit}>
+      <form className="booking-widget contact-form" action={WEB3FORMS_ACTION} method="POST" onSubmit={handleSubmit}>
+        <input type="hidden" name="access_key" value={WEB3FORMS_QUOTE_ACCESS_KEY} />
+        <div className="contact-botcheck" aria-hidden="true">
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
+        </div>
         <label>
           <span>Name</span>
           <input name="name" placeholder="Your name" required />
@@ -681,7 +687,7 @@ function FinalCTA() {
     setFormStatus({ type: "submitting", message: "Sending your inquiry..." });
 
     try {
-      await submitToFormSubmit(form, "New Suomi general inquiry");
+      await submitToWeb3Forms(form, "New Suomi general inquiry", WEB3FORMS_CONTACT_ACCESS_KEY);
       form.reset();
       setFormStatus({
         type: "success",
@@ -717,7 +723,11 @@ function FinalCTA() {
       </div>
 
       <div className="reveal final-contact-form-column">
-        <form className="contact-form" action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleSubmit}>
+        <form className="contact-form" action={WEB3FORMS_ACTION} method="POST" onSubmit={handleSubmit}>
+          <input type="hidden" name="access_key" value={WEB3FORMS_CONTACT_ACCESS_KEY} />
+          <div className="contact-botcheck" aria-hidden="true">
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
+          </div>
           <label>
             <span>Name</span>
             <input name="name" placeholder="Your name" required />
