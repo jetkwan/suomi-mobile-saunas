@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 const EMAIL = "contact@suomimobilesaunas.com";
 const FORMSUBMIT_ACTION = `https://formsubmit.co/${EMAIL}`;
@@ -134,6 +134,34 @@ const bookingFaqItems = [
     "Yes. Partner rentals are available for suitable properties and businesses. These are custom quoted based on the use case, location, duration, and operational needs.",
   ],
 ];
+
+type FormStatus =
+  | { type: "idle"; message: string }
+  | { type: "submitting"; message: string }
+  | { type: "success"; message: string }
+  | { type: "error"; message: string };
+
+async function submitToFormSubmit(form: HTMLFormElement, subject: string) {
+  const formData = new FormData(form);
+  formData.set("_subject", subject);
+  formData.set("_captcha", "true");
+
+  const response = await fetch(FORMSUBMIT_ACTION, {
+    method: "POST",
+    body: formData,
+    headers: {
+      Accept: "application/json",
+    },
+  });
+
+  const result = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(result?.message || "Unable to send right now. Please try again.");
+  }
+
+  return result;
+}
 
 export default function Home() {
   useRevealMotion();
@@ -400,11 +428,31 @@ function BookingSection() {
 
 function QuoteRequestForm() {
   const [openQuoteFaqIndex, setOpenQuoteFaqIndex] = useState(0);
+  const [formStatus, setFormStatus] = useState<FormStatus>({ type: "idle", message: "" });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setFormStatus({ type: "submitting", message: "Sending your quote request..." });
+
+    try {
+      await submitToFormSubmit(form, "New Suomi quote request");
+      form.reset();
+      setFormStatus({
+        type: "success",
+        message: "Thanks, your quote request was sent. We’ll follow up soon.",
+      });
+    } catch (error) {
+      setFormStatus({
+        type: "error",
+        message: error instanceof Error ? error.message : "Unable to send your quote request.",
+      });
+    }
+  }
+
   return (
     <div className="booking-grid reveal">
-      <form className="booking-widget contact-form" action={FORMSUBMIT_ACTION} method="POST">
-        <input type="hidden" name="_subject" value="New Suomi quote request" />
-        <input type="hidden" name="_captcha" value="true" />
+      <form className="booking-widget contact-form" action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleSubmit}>
         <label>
           <span>Name</span>
           <input name="name" placeholder="Your name" required />
@@ -438,8 +486,11 @@ function QuoteRequestForm() {
           />
         </label>
         <button className="button button-primary" type="submit">
-          Send Quote Request
+          {formStatus.type === "submitting" ? "Sending..." : "Send Quote Request"}
         </button>
+        <p className={`form-feedback is-${formStatus.type}`} role="status" aria-live="polite">
+          {formStatus.message}
+        </p>
       </form>
 
       <aside className="booqable-helper-panel" aria-label="Quote helper details">
@@ -622,6 +673,28 @@ function FAQ() {
 }
 
 function FinalCTA() {
+  const [formStatus, setFormStatus] = useState<FormStatus>({ type: "idle", message: "" });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setFormStatus({ type: "submitting", message: "Sending your inquiry..." });
+
+    try {
+      await submitToFormSubmit(form, "New Suomi general inquiry");
+      form.reset();
+      setFormStatus({
+        type: "success",
+        message: "Thanks, your inquiry was sent. We’ll get back to you soon.",
+      });
+    } catch (error) {
+      setFormStatus({
+        type: "error",
+        message: error instanceof Error ? error.message : "Unable to send your inquiry.",
+      });
+    }
+  }
+
   return (
     <section className="section final-cta" id="contact" aria-labelledby="final-heading">
       <div className="final-copy reveal">
@@ -644,9 +717,7 @@ function FinalCTA() {
       </div>
 
       <div className="reveal final-contact-form-column">
-        <form className="contact-form" action={FORMSUBMIT_ACTION} method="POST">
-          <input type="hidden" name="_subject" value="New Suomi general inquiry" />
-          <input type="hidden" name="_captcha" value="true" />
+        <form className="contact-form" action={FORMSUBMIT_ACTION} method="POST" onSubmit={handleSubmit}>
           <label>
             <span>Name</span>
             <input name="name" placeholder="Your name" required />
@@ -670,8 +741,11 @@ function FinalCTA() {
             />
           </label>
           <button className="button button-primary" type="submit">
-            Send Your Inquiry
+            {formStatus.type === "submitting" ? "Sending..." : "Send Your Inquiry"}
           </button>
+          <p className={`form-feedback is-${formStatus.type}`} role="status" aria-live="polite">
+            {formStatus.message}
+          </p>
         </form>
       </div>
     </section>
