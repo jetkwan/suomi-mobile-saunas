@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const EMAIL = "contact@suomimobilesaunas.com";
+const FORMSUBMIT_ACTION = `https://formsubmit.co/${EMAIL}`;
 const PHONE_DISPLAY = "647-686-8101";
 const PHONE_E164 = "+16476868101";
 const WHATSAPP_URL = "https://wa.me/16476868101";
@@ -345,10 +346,6 @@ function RentalPricing() {
       <div className="section-header reveal">
         <p className="eyebrow">Rates and details</p>
         <h2 id="pricing-heading">Rental pricing</h2>
-        <p>
-          Firewood and delivery are shown clearly because the best rental experience starts with
-          clean expectations.
-        </p>
       </div>
       <div className="pricing-grid">
         {pricingPlans.map((plan) => (
@@ -395,10 +392,6 @@ function BookingSection() {
       <div className="section-header reveal">
         <p className="eyebrow">Request a quote</p>
         <h2 id="booking-heading">Tell us about your rental.</h2>
-        <p>
-          Share your preferred dates, location, and rental plans. We will follow up with custom
-          pricing, delivery details, and the clearest next steps.
-        </p>
       </div>
       <QuoteRequestForm />
     </section>
@@ -409,7 +402,9 @@ function QuoteRequestForm() {
   const [openQuoteFaqIndex, setOpenQuoteFaqIndex] = useState(0);
   return (
     <div className="booking-grid reveal">
-      <form className="booking-widget contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
+      <form className="booking-widget contact-form" action={FORMSUBMIT_ACTION} method="POST">
+        <input type="hidden" name="_subject" value="New Suomi quote request" />
+        <input type="hidden" name="_captcha" value="true" />
         <label>
           <span>Name</span>
           <input name="name" placeholder="Your name" required />
@@ -649,7 +644,9 @@ function FinalCTA() {
       </div>
 
       <div className="reveal final-contact-form-column">
-        <form className="contact-form" action={`mailto:${EMAIL}`} method="post" encType="text/plain">
+        <form className="contact-form" action={FORMSUBMIT_ACTION} method="POST">
+          <input type="hidden" name="_subject" value="New Suomi general inquiry" />
+          <input type="hidden" name="_captcha" value="true" />
           <label>
             <span>Name</span>
             <input name="name" placeholder="Your name" required />
