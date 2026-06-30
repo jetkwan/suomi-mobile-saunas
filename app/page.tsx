@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useState } from "react";
 
 const EMAIL = "contact@suomimobilesaunas.com";
 const WEB3FORMS_ACTION = "https://api.web3forms.com/submit";
@@ -102,7 +102,7 @@ const processSteps = [
   ["Sauna Day", "Once everything is confirmed, our trailer sauna is delivered and prepared for use."],
 ];
 
-const faqItems = [
+const faqItems: Array<[string, ReactNode]> = [
   [
     "Where do you deliver?",
     "We are based in the GTA and serve suitable locations across the Greater Toronto Area and surrounding cottage country. We typically drive up to 2 to 3 hours depending on rental duration, location, and access.",
@@ -124,6 +124,16 @@ const faqItems = [
     "What clearance do I need?",
     "A suitable location generally needs a 10-foot wide and high delivery path, at least 17 feet of parking or placement length, a reasonably level surface, and safe trailer access. We will help confirm whether your location is suitable.",
   ],
+  [
+    "Do you sell saunas?",
+    <>
+      We focus on sauna rentals. If you are looking to purchase a sauna, please contact our partner{" "}
+      <a className="faq-partner-link" href="https://rytsaunas.ca/" target="_blank" rel="noreferrer">
+        RYT SAUNAS
+      </a>
+      .
+    </>,
+  ],
 ];
 
 const bookingFaqItems = [
@@ -135,6 +145,39 @@ const bookingFaqItems = [
     "Can businesses rent your saunas?",
     "Yes. Partner rentals are available for suitable properties and businesses. These are custom quoted based on the use case, location, duration, and operational needs.",
   ],
+];
+
+const trustedOrganizations = [
+  {
+    alt: "Special Olympics Ontario logo",
+    name: "Special Olympics Ontario",
+    src: "/special-olympics-ontario-black.png",
+    tier: "primary" as const,
+  },
+  {
+    alt: "Toronto Police Service logo",
+    name: "Toronto Police Service",
+    src: "/toronto-police-service-clean.png",
+    tier: "primary" as const,
+  },
+  {
+    alt: "Camp Timberlane logo",
+    name: "Camp Timberlane",
+    src: "/camp-timberlane-black.png",
+    tier: "primary" as const,
+  },
+  {
+    alt: "York Regional Police logo",
+    name: "York Regional Police",
+    src: "/york-regional-police-15-text-wide-gap.png",
+    tier: "primary" as const,
+  },
+  {
+    alt: "Law Enforcement Torch Run for Special Olympics Ontario logo",
+    name: "Law Enforcement Torch Run for Special Olympics Ontario",
+    src: "/law-enforcement-torch-run-ontario-black.png",
+    tier: "primary" as const,
+  },
 ];
 
 type FormStatus =
@@ -172,6 +215,7 @@ export default function Home() {
     <main className="site-shell">
       <Navbar />
       <Hero />
+      <TrustBand />
       <FlagshipSauna />
       <RentalPricing />
       <BookingSection />
@@ -289,7 +333,11 @@ function Hero() {
       </figure>
       <div className="hero-inner">
         <div className="hero-copy">
-          <h1 className="hero-title-desktop">An Authentic Finnish Sauna Experience</h1>
+          <h1 className="hero-title-desktop">
+            An Authentic Finnish
+            <br />
+            Sauna Experience
+          </h1>
           <div className="hero-actions" aria-label="Primary actions">
             <a className="button button-primary" href="#booking">
               Request a Quote
@@ -297,6 +345,41 @@ function Hero() {
             <a className="button button-ghost" href="#pricing">
               View Pricing
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustBand() {
+  const loopingOrganizations = [...trustedOrganizations, ...trustedOrganizations];
+
+  return (
+    <section className="trust-band" aria-labelledby="trust-band-heading">
+      <div className="trust-band-inner reveal">
+        <div className="trust-band-copy">
+          <h2 id="trust-band-heading">
+            Bringing authentic sauna to groups across Ontario
+          </h2>
+        </div>
+        <div className="trust-logo-rail" aria-label="Organizations we have worked with">
+          <div className="trust-logo-rail-track">
+            {loopingOrganizations.map((organization, index) => (
+              <div
+                className={`trust-logo-rail-item trust-logo-rail-item-${organization.tier}`}
+                key={`${organization.name}-${index}`}
+                aria-hidden={index >= trustedOrganizations.length}
+              >
+                <Image
+                  src={organization.src}
+                  alt={index >= trustedOrganizations.length ? "" : organization.alt}
+                  width={1216}
+                  height={426}
+                  sizes="(max-width: 760px) 40vw, 220px"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
