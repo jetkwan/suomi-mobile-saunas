@@ -1448,6 +1448,13 @@ h3 {
   line-height: 1.5;
 }
 
+.tracked-phone-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .booking-quick-answers {
   display: grid;
   gap: 12px;

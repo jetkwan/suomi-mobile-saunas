@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import GoogleAdsPhoneLink from "../components/google-ads-phone-link";
 
 const EMAIL = "contact@suomimobilesaunas.com";
 const PHONE_DISPLAY = "647-686-8101";
@@ -159,7 +160,7 @@ export default function PrivacyPage() {
             <h2>Contact us</h2>
             <p>
               For privacy questions, contact us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or{" "}
-              <a href={`tel:+16476868101`}>{PHONE_DISPLAY}</a>.
+              <GoogleAdsPhoneLink phoneNumber="+16476868101">{PHONE_DISPLAY}</GoogleAdsPhoneLink>.
             </p>
             <p>
               If you have a privacy concern, you may contact us first and we will make reasonable

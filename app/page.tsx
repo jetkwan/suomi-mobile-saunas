@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, ReactNode, useEffect, useState } from "react";
+import GoogleAdsPhoneLink from "./components/google-ads-phone-link";
 
 const EMAIL = "contact@suomimobilesaunas.com";
 const WEB3FORMS_ACTION = "https://api.web3forms.com/submit";
@@ -603,10 +604,13 @@ function QuoteRequestForm() {
           <p>Delivery: $2/km, deducted after rental</p>
           <p>Firewood: $20/day, unused refundable</p>
           <p>Fits: 8+ adults</p>
-          <p>Text us: {PHONE_DISPLAY}</p>
+          <p>
+            Call: <GoogleAdsPhoneLink phoneNumber={PHONE_E164}>{PHONE_DISPLAY}</GoogleAdsPhoneLink>
+          </p>
           <p>Email: {EMAIL}</p>
         </div>
         <div className="contact-row booking-contact-row">
+          <GoogleAdsPhoneLink phoneNumber={PHONE_E164}>Call</GoogleAdsPhoneLink>
           <a href={`sms:${PHONE_E164}`}>Text</a>
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
             WhatsApp
@@ -799,7 +803,9 @@ function FinalCTA() {
             <p className="direct-contact-note">Text is usually the fastest way to reach us.</p>
           </div>
           <div className="booking-details-list">
-            <p>Text or call: {PHONE_DISPLAY}</p>
+            <p>
+              Call: <GoogleAdsPhoneLink phoneNumber={PHONE_E164}>{PHONE_DISPLAY}</GoogleAdsPhoneLink>
+            </p>
             <p>Email: {EMAIL}</p>
           </div>
         </div>
