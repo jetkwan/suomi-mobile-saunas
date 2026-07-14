@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
+const GOOGLE_TAG_ID = "G-42HD9MG79M";
 const GOOGLE_ADS_ID = "AW-18269120050";
 
 export const metadata: Metadata = {
@@ -25,14 +26,15 @@ export default function RootLayout({
     <html lang="en" className="h-full scroll-smooth">
       <body>{children}</body>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`}
         strategy="afterInteractive"
       />
-      <Script id="google-ads-tag" strategy="afterInteractive">
+      <Script id="google-tag" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
+          gtag('config', '${GOOGLE_TAG_ID}');
           gtag('config', '${GOOGLE_ADS_ID}');
         `}
       </Script>

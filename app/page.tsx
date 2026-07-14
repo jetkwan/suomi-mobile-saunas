@@ -63,7 +63,7 @@ const pricingPlans = [
   {
     name: "Weekly",
     duration: "7 days",
-    price: "$699",
+    price: "$749",
     bestFor: "Cottage weeks, retreats, extended family gatherings, and wellness stays.",
   },
   {
@@ -114,7 +114,7 @@ const faqItems: Array<[string, ReactNode]> = [
   ],
   [
     "What are your rental prices?",
-    "Weekend rentals are $499 for 2 days, weekly rentals are $699 for 7 days, and monthly rentals are $2,499 for 30 days. Partner rentals are custom quoted.",
+    "Weekend rentals are $499 for 2 days, weekly rentals are $749 for 7 days, and monthly rentals are $2,499 for 30 days. Partner rentals are custom quoted.",
   ],
   ["How does firewood work?", "Firewood is charged at $20/day. Any unused firewood is refundable."],
   [
@@ -271,6 +271,12 @@ function Navbar() {
 
   return (
     <header className={`floating-nav ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="promo-banner" role="note" aria-label="Current promotion">
+        <div className="promo-banner-inner">
+          <p>First-time guests: book a weekend, enjoy a full week.</p>
+          <a href="#booking">Request your dates</a>
+        </div>
+      </div>
       <div className="floating-nav-inner">
         <a className="brand-mark" href="#top" aria-label="Suomi Mobile Saunas home">
           <Image src="/suomi-logo.png" alt="Suomi Mobile Saunas" width={1260} height={600} priority />
@@ -596,7 +602,7 @@ function QuoteRequestForm() {
         </p>
         <div className="summary-pricing">
           <span>Weekend $499</span>
-          <span>Weekly $699</span>
+          <span>Weekly $749</span>
           <span>Monthly $2,499</span>
           <span>Delivery $2/km</span>
         </div>

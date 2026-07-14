@@ -29,7 +29,7 @@
 html {
   background: var(--cream);
   color: var(--charcoal);
-  scroll-padding-top: 112px;
+  scroll-padding-top: 152px;
 }
 
 body {
@@ -177,8 +177,8 @@ main {
   left: 0;
   z-index: 60;
   width: 100%;
-  min-height: 72px;
-  padding-top: 20px;
+  min-height: 124px;
+  padding-top: 0;
   padding-bottom: 20px;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -193,6 +193,51 @@ main {
     border-color 220ms ease;
 }
 
+.promo-banner {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 20px 16px;
+  background: var(--evergreen) !important;
+  color: var(--steam) !important;
+  text-align: center;
+}
+
+.promo-banner-inner {
+  display: flex;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.promo-banner p {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.promo-banner a,
+.promo-banner a:visited {
+  flex: 0 0 auto;
+  color: var(--steam) !important;
+  font-size: 0.82rem;
+  font-weight: 900 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  opacity: 1 !important;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.promo-banner a:hover,
+.promo-banner a:focus-visible {
+  color: var(--copper-soft) !important;
+}
+
 .floating-nav-inner {
   display: grid;
   width: 100%;
@@ -203,6 +248,10 @@ main {
   align-items: center;
   gap: 26px;
   padding: 0 32px;
+}
+
+.promo-banner + .floating-nav-inner {
+  margin-top: 14px !important;
 }
 
 .floating-nav::before {
@@ -2710,10 +2759,25 @@ h3 {
 
   .floating-nav {
     top: 0;
-    min-height: 80px;
-    padding-top: 14px;
+    min-height: 132px;
+    padding-top: 0;
     padding-bottom: 14px;
     overflow: visible;
+  }
+
+  .promo-banner {
+    min-height: 46px;
+    padding: 10px 14px 14px;
+  }
+
+  .promo-banner-inner {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .promo-banner p,
+  .promo-banner a {
+    font-size: 0.76rem;
   }
 
   .floating-nav::before {
@@ -2740,6 +2804,10 @@ h3 {
     min-height: 64px;
     padding-right: 20px;
     padding-left: 20px;
+  }
+
+  .promo-banner + .floating-nav-inner {
+    margin-top: 12px !important;
   }
 
   .brand-mark img {
