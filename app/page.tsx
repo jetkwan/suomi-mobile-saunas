@@ -273,8 +273,24 @@ function Navbar() {
     <header className={`floating-nav ${scrolled ? "is-scrolled" : ""}`}>
       <div className="promo-banner" role="note" aria-label="Current promotion">
         <div className="promo-banner-inner">
-          <p>First-time guests: book a weekend, enjoy a full week.</p>
-          <a href="#booking">Request your dates</a>
+          <div className="promo-booking-status">
+            <span className="promo-badge">Fully booked</span>
+            <span className="promo-message">
+              <span className="promo-dates">Aug 21–Oct 31</span>
+              <span className="promo-availability">Now booking November onward</span>
+            </span>
+          </div>
+          <span className="promo-divider" aria-hidden="true" />
+          <div className="promo-offer">
+            <span className="promo-offer-label">First-time offer</span>
+            <span className="promo-message">
+              <span>7 days for $499</span>
+              <span className="promo-regular-price">Regularly $749</span>
+            </span>
+          </div>
+          <a href="#booking">
+            Request your dates <span className="promo-cta-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
       <div className="floating-nav-inner">
